@@ -20,25 +20,26 @@
   text-align: center;
 }
 .s-btn:focus-visible {
-  outline: 2px solid var(--s-primary);
+  outline: 2px solid var(--s-primary-strong);
   outline-offset: 2px;
 }
 .s-btn--primary {
-  background: var(--s-primary);
+  background: var(--s-primary-ink);
   color: #fff;
 }
 .s-btn--primary:hover {
+  background: var(--s-primary-ink-hover);
   transform: translateY(-2px);
   box-shadow: var(--s-shadow-btn);
 }
 .s-btn--secondary {
   background: transparent;
-  color: var(--s-primary);
-  border: 2px solid var(--s-primary);
+  color: var(--s-primary-ink);
+  border: 2px solid var(--s-primary-ink);
   padding: 10px 28px;
 }
 .s-btn--secondary:hover {
-  background: var(--s-primary);
+  background: var(--s-primary-ink);
   color: #fff;
   transform: translateY(-2px);
 }
@@ -52,8 +53,8 @@
   font-size: var(--s-fs-small);
 }
 .s-btn--link:hover {
-  color: var(--s-primary-light);
-  border-bottom-color: var(--s-primary-light);
+  color: var(--s-primary-ink);
+  border-bottom-color: var(--s-primary-ink);
 }
 
 /* ---------- Cards ---------- */
@@ -87,7 +88,7 @@
   opacity: 0.9;
 }
 .s-card h3 {
-  color: var(--s-primary-light);
+  color: var(--s-primary-strong);
   font-family: var(--s-font-heading);
   font-weight: 600;
   font-size: var(--s-fs-h3);
@@ -101,7 +102,7 @@
 
 /* Accent (orange fill) card */
 .s-card--accent {
-  background: var(--s-gradient-orange);
+  background: var(--s-gradient-orange-ink);
   color: #fff;
   border: none;
 }
@@ -113,7 +114,7 @@
 }
 .s-card--accent .s-btn--primary {
   background: #fff;
-  color: var(--s-primary);
+  color: var(--s-primary-ink);
 }
 
 /* ---------- Team member ---------- */
@@ -149,7 +150,7 @@
   object-position: center;
 }
 .s-team h3 {
-  color: var(--s-primary);
+  color: var(--s-primary-strong);
   font-family: var(--s-font-heading);
   font-weight: 600;
   font-size: var(--s-fs-h3);
@@ -189,7 +190,7 @@
 .s-form-group input:focus,
 .s-form-group textarea:focus {
   outline: none;
-  border-color: var(--s-primary-light);
+  border-color: var(--s-primary-strong);
 }
 .s-form-group input.error,
 .s-form-group textarea.error {
