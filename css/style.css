@@ -293,7 +293,6 @@ p {
   background: var(--s-gradient-hero);
   position: relative;
   overflow: hidden;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   height: 100%;
