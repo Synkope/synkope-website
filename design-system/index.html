@@ -17,6 +17,9 @@
         --s-primary-light: #ff9f50;
         --s-primary-lighter: #ffb366;
         --s-primary-dark: #d67316;
+        --s-primary-strong: #c2650f;
+        --s-primary-ink: #a85400;
+        --s-primary-ink-hover: #8f4700;
         --s-secondary: #1d5f81;
         --s-text: #1d5f81;
         --s-bg: #ffffff;
@@ -799,21 +802,22 @@
         text-align: center;
       }
       .s-btn--primary {
-        background: var(--s-primary);
+        background: var(--s-primary-ink);
         color: #fff;
       }
       .s-btn--primary:hover {
+        background: var(--s-primary-ink-hover);
         transform: translateY(-2px);
         box-shadow: var(--s-shadow-btn);
       }
       .s-btn--secondary {
         background: transparent;
-        color: var(--s-primary);
-        border: 2px solid var(--s-primary);
+        color: var(--s-primary-ink);
+        border: 2px solid var(--s-primary-ink);
         padding: 10px 28px;
       }
       .s-btn--secondary:hover {
-        background: var(--s-primary);
+        background: var(--s-primary-ink);
         color: #fff;
         transform: translateY(-2px);
       }
@@ -827,8 +831,8 @@
         font-size: 14px;
       }
       .s-btn--link:hover {
-        color: var(--s-primary-light);
-        border-bottom-color: var(--s-primary-light);
+        color: var(--s-primary-ink);
+        border-bottom-color: var(--s-primary-ink);
       }
 
       .btn-row {
@@ -872,7 +876,7 @@
         opacity: 0.9;
       }
       .s-card h3 {
-        color: var(--s-primary-light);
+        color: var(--s-primary-strong);
         font-family: var(--s-font-heading);
         font-weight: 600;
         font-size: 24px;
@@ -897,8 +901,8 @@
         box-shadow: var(--s-shadow-hover);
       }
       .s-card:hover .s-link {
-        color: var(--s-primary-light);
-        border-bottom-color: var(--s-primary-light);
+        color: var(--s-primary-ink);
+        border-bottom-color: var(--s-primary-ink);
       }
 
       .card-grid-2 {
@@ -935,7 +939,7 @@
         color: var(--s-primary);
       }
       .s-team h3 {
-        color: var(--s-primary);
+        color: var(--s-primary-strong);
         font-family: var(--s-font-heading);
         font-size: 22px;
         font-weight: 600;
@@ -957,7 +961,7 @@
         text-align: left;
       }
       .s-team-contact a {
-        color: var(--s-primary-light);
+        color: var(--s-primary-ink);
         text-decoration: none;
         font-weight: 500;
         font-size: 13.5px;
@@ -1001,7 +1005,7 @@
       .s-form-group input:focus,
       .s-form-group textarea:focus {
         outline: none;
-        border-color: var(--s-primary-light);
+        border-color: var(--s-primary-strong);
       }
       .s-form-group .err {
         border-color: var(--s-err);
@@ -1051,14 +1055,14 @@
         transition: width 0.3s ease;
       }
       .s-nav-menu a:hover {
-        color: var(--s-primary);
+        color: var(--s-primary-ink);
       }
       .s-nav-menu a:hover::after,
       .s-nav-menu a.active::after {
         width: 100%;
       }
       .s-nav-menu a.active {
-        color: var(--s-primary);
+        color: var(--s-primary-ink);
       }
 
       /* Hero replica */
@@ -1076,7 +1080,7 @@
         font-family: var(--s-font-heading);
         font-size: 52px;
         font-weight: 600;
-        color: var(--s-primary);
+        color: var(--s-primary-strong);
         line-height: 1.1;
         margin-bottom: 18px;
       }
@@ -1106,7 +1110,11 @@
 
       /* Service contact (accent) card */
       .s-accent-card {
-        background: linear-gradient(135deg, var(--s-primary) 0%, var(--s-primary-dark) 100%);
+        background: linear-gradient(
+          135deg,
+          var(--s-primary-ink) 0%,
+          var(--s-primary-ink-hover) 100%
+        );
         color: #fff;
         padding: 32px;
         border-radius: var(--s-radius-xl);
@@ -1125,7 +1133,7 @@
       }
       .s-accent-card .s-btn {
         background: #fff;
-        color: var(--s-primary);
+        color: var(--s-primary-ink);
       }
 
       /* Service list */
@@ -1488,12 +1496,12 @@
           <div class="color-row">
             <div class="swatch lg">
               <div class="chip" style="background: var(--s-primary)">
-                <div class="chip-role">Primary — action, headings, brand</div>
+                <div class="chip-role">Primary — brand fills, borders, decoration</div>
               </div>
               <div class="chip-info">
                 <div class="token">--s-primary</div>
-                <b>HEX</b><span>#EB8822</span> <b>RGB</b><span>235 136 34</span> <b>On dark</b
-                ><span>AA ✓ @ 16px</span>
+                <b>HEX</b><span>#EB8822</span> <b>RGB</b><span>235 136 34</span> <b>On white</b
+                ><span>2.6:1 ✗ not for text</span>
               </div>
             </div>
             <div class="swatch">
@@ -1523,6 +1531,24 @@
                 <b>HEX</b><span>#D67316</span>
               </div>
             </div>
+            <div class="swatch">
+              <div class="chip" style="background: var(--s-primary-strong)">
+                <div class="chip-role">Primary · strong — large headings, focus rings</div>
+              </div>
+              <div class="chip-info">
+                <div class="token">--s-primary-strong</div>
+                <b>HEX</b><span>#C2650F</span> <b>On white</b><span>4.1:1 · AA large ✓</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: var(--s-primary-ink)">
+                <div class="chip-role">Primary · ink — orange text, button fills</div>
+              </div>
+              <div class="chip-info">
+                <div class="token">--s-primary-ink</div>
+                <b>HEX</b><span>#A85400</span> <b>On white</b><span>5.3:1 · AA ✓</span>
+              </div>
+            </div>
           </div>
 
           <!-- Secondary row -->
@@ -1534,7 +1560,7 @@
               <div class="chip-info">
                 <div class="token">--s-secondary / --s-text</div>
                 <b>HEX</b><span>#1D5F81</span> <b>RGB</b><span>29 95 129</span> <b>On white</b
-                ><span>AAA ✓ @ 16px</span>
+                ><span>7.0:1 · AA ✓</span>
               </div>
             </div>
             <div class="swatch">
@@ -1685,14 +1711,14 @@
             </div>
             <div class="type-row">
               <div class="type-meta"><b>H3 · Card</b>Card titles, team names</div>
-              <div class="type-sample" style="font-size: 29px; color: var(--s-primary-light)">
+              <div class="type-sample" style="font-size: 29px; color: var(--s-primary-strong)">
                 IT‑infrastruktur
               </div>
               <div class="type-specs">
                 <code>Inter 600</code><br />
                 1.8rem / 29px<br />
                 line-height 1.2<br />
-                color <code>--s-primary-light</code>
+                color <code>--s-primary-strong</code>
               </div>
             </div>
             <div class="type-row">
@@ -2265,10 +2291,12 @@
                 <td><b>Orange</b></td>
                 <td>
                   <span class="do">Do</span> use on a single primary action per screen, and for all
-                  headings.
+                  headings. Orange text uses <code>--s-primary-strong</code> (headings) or
+                  <code>--s-primary-ink</code> (normal-size text, white-on-orange fills).
                 </td>
                 <td>
-                  <span class="dont">Don't</span> use orange for body paragraphs or for large filled
+                  <span class="dont">Don't</span> use <code>--s-primary</code> or its light tints
+                  for text: they fail WCAG AA on white. No orange body paragraphs or large filled
                   regions outside heroes and accent cards.
                 </td>
               </tr>
