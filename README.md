@@ -1,199 +1,87 @@
 # Synkope
 
-A modern, responsive website for Synkope consulting company, built as a single-page application with pure HTML, CSS, and JavaScript.
+Website for Synkope AS, a Norwegian consulting company. Plain HTML, CSS and JavaScript, no framework and no build step beyond copying files.
 
-🌐 **Live Demo**: [https://synkope.github.io/synkope-website/](https://synkope.github.io/synkope-website/)
+🌐 **Live site**: [https://synkope.github.io/synkope-website/](https://synkope.github.io/synkope-website/)
 
-## 🚀 About the Project
+## Services covered
 
-Synkope is a consulting company that offers expertise in:
-- **IT Infrastructure** - System architecture, DevOps and agile development
-- **Project Management** - Prince2® and SAFe certified project managers
-- **Information Security** - Risk assessments and security measures
-- **EMC Testing** - Electromagnetic compatibility for military equipment
+- **IT infrastructure and cloud** – GitOps, infrastructure as code, DevOps
+- **Project management** – Prince2® and SAFe certified project managers
+- **Information security** – risk assessments and security measures
+- **EMC testing** – electromagnetic compatibility for military equipment
 
-## 🎨 Design & Technology
-
-### Typography
-
-- **Headings**: Inter font family
-- **Body text**: Open Sans font family
-
-### Color Palette
-
-- **Primary Color**: #EB8822 (Orange)
-- **Secondary Color**: #1D5F81 (Dark Blue)
-- **Background**: #FFFFFF (White)
-
-### Tech Stack
-
-- **HTML5** - Semantic markup
-- **CSS3** - Custom properties, Flexbox, Grid, animations
-- **Vanilla JavaScript** - Interactivity and animations
-- **Responsive Design** - Mobile-first approach
-
-### Development Tools
-
-- **ESLint 9** - JavaScript linting with flat config (`eslint.config.mjs`)
-- **Prettier** - Code formatting
-- **Playwright** - End-to-end testing
-
-## 📁 Project Structure
+## Project structure
 
 ```
 synkope-website/
-├── index.html          # Main page (single-page application)
+├── index.html              # Home page (single page with anchored sections)
+├── personvern.html         # Privacy policy
+├── tjenester/              # One page per service
 ├── css/
-│   └── style.css      # All stylesheets
+│   ├── tokens.css          # Design tokens (colors, type, spacing, ...)
+│   ├── components.css      # Shared .s-* components built from tokens
+│   └── style.css           # Page-level styles
 ├── js/
-│   └── script.js      # All JavaScript functionality
-├── images/            # Images and icons
-│   └── logo-standard.png
-├── tjenester/          # Service detail pages
-├── content/            # Content and data files
-├── tests/              # Playwright end-to-end tests
-├── scripts/            # Build and utility scripts
-└── README.md          # Documentation
+│   ├── script.js           # Navigation, smooth scroll, contact form
+│   ├── content-loader.js   # Applies content/no.json to index.html
+│   └── plausible.js        # Self-hosted Plausible analytics
+├── content/no.json         # Norwegian copy used by the content loader
+├── design-system/          # Design system documentation (not deployed)
+├── images/
+├── tests/                  # Playwright end-to-end tests
+└── scripts/                # Image optimisation
 ```
 
-## ✨ Features
+Stylesheets must load in this order: `tokens.css`, `components.css`, `style.css`. See
+[`design-system/DESIGN-SYSTEM.md`](design-system/DESIGN-SYSTEM.md) for tokens, components and conventions.
 
-### Navigation
+## Local development
 
-- Sticky navigation with scroll effects
-- Smooth scrolling between sections
-- Responsive hamburger menu for mobile devices
-- Active link highlighting
+Requires Node.js (CI uses Node 26).
 
-### Animations
-
-- Fade-in effects on scroll
-- Typing effect on hero title
-- Counter animations for statistics
-- Parallax effect on hero section
-
-### Interactivity
-
-- Contact form with validation
-- Scroll-to-top button
-- Mobile-friendly navigation
-- Lazy loading for images
-
-### Performance
-
-- Optimized animations (60fps)
-- Throttled scroll events
-- Modern CSS with custom properties
-- Minimal dependencies
-
-## 🚀 Getting Started
-
-### View Live Site
-
-Visit the live website: **[https://synkope.github.io/synkope-website/](https://synkope.github.io/synkope-website/)**
-
-### Local Development
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/synkope/synkope-website.git
-   cd synkope-website
-   ```
-
-2. **Open in browser**
-   - Open `index.html` directly in browser, or
-   - Use a local server for best experience:
-   ```bash
-   # With Python
-   python -m http.server 8000
-   
-   # With Node.js (if you have npx installed)
-   npx serve .
-   
-   # With PHP
-   php -S localhost:8000
-   ```
-
-3. **Visit the site**
-   - Go to `http://localhost:8000` in your browser
-
-## 📱 Responsive Design
-
-The website is optimized for all screen sizes:
-- **Desktop**: 1200px+ (full layout)
-- **Tablet**: 768px - 1199px (compact layout)
-- **Mobile**: 320px - 767px (stacked layout)
-
-## 🔧 Customization
-
-### Colors
-Edit CSS custom properties in `css/style.css`:
-```css
-:root {
-    --primary-color: #EB8822;
-    --secondary-color: #1D5F81;
-    --text-color: #1D5F81;
-}
+```bash
+npm ci --omit=optional   # install dev tools
+npm run dev              # serve on http://localhost:8000
 ```
 
-### Content
+| Command                | What it does                                |
+| ---------------------- | ------------------------------------------- |
+| `npm run lint`         | ESLint (flat config in `eslint.config.mjs`) |
+| `npm run format`       | Prettier, writes changes                    |
+| `npm run format:check` | Prettier, check only (runs in CI)           |
+| `npm test`             | Playwright tests (starts its own server)    |
+| `npm run optimize`     | Compress images and generate WebP versions  |
 
-- Edit text directly in `index.html`
-- Add new sections as needed
-- Update contact information
+A Husky pre-commit hook runs lint and format checks. The `Makefile` wraps the same commands (`make help`).
 
-### Images
+## Editing content
 
-- Place new images in the `images/` folder
-- Update image references in HTML/CSS
-- Use lazy loading for large images
+Service pages (`tjenester/*.html`) are plain HTML: edit them directly.
 
-## 🎯 Performance
+Home page text exists in two places: `index.html` and `content/no.json`. `js/content-loader.js` replaces
+the HTML text with the JSON text after the page loads, so **edit both**, or the page will show one
+version briefly and then switch to the other.
 
-- **Lighthouse Score**: 95+ *(target)*
-- **Mobile-friendly**: Yes
-- **SEO-optimized**: Semantic HTML and meta tags
-- **Accessible**: WCAG 2.1 guidelines followed
+## Deployment
 
-## 📧 Contact Form
+Pushes to `main` run CI (`.github/workflows/ci.yml`: lint, format check, Playwright in Chromium and
+Firefox). When CI passes, `.github/workflows/deploy.yml` copies the site into `dist/` and publishes it to
+GitHub Pages.
 
-The contact form includes:
-- Client-side validation
-- Responsive design
-- Error messages and success messages
-- Customizable backend integration
+GitHub Pages cannot set custom HTTP headers. Security policy is therefore limited to what works in a
+`<meta>` tag: `Content-Security-Policy` (without `frame-ancestors`) and `referrer`.
 
-*Note: The form is set up for frontend demonstration. For production, you need to add backend processing.*
+## Contact form
 
-## 🔄 Updates
+The form in `index.html` posts to Formspree. Set `CONFIG.formspreeEndpoint` in `js/script.js` to the real
+form URL and allow `https://formspree.io` in the `connect-src` directive of the page's
+Content-Security-Policy, otherwise submissions are blocked.
 
-### Version 1.0
+## Contact
 
-- ✅ Responsive design
-- ✅ Modern animations
-- ✅ Contact form
-- ✅ SEO optimization
-- ✅ Removed emojis for professional appearance
+post@synkope.io · Oslo, Norway
 
-## 📄 License
+## License
 
-This project is created for Synkope consulting company. All rights reserved.
-
-## 🤝 Contributing
-
-To contribute to the project:
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## 📞 Support
-
-For questions or support, contact:
-- **Email**: hei@synkope.io
-- **Location**: Oslo, Norway
-
----
-
-**Built with ❤️ for Synkope**
+Proprietary. All rights reserved, Synkope AS.
