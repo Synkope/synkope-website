@@ -237,29 +237,6 @@ function initScrollToTopButton() {
   document.body.appendChild(scrollToTopBtn);
 }
 
-// --- Fade-in Animations ---
-
-function initFadeAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-      }
-    });
-  }, observerOptions);
-
-  const fadeElements = document.querySelectorAll(".service-card, .portfolio-item, .team-member");
-  fadeElements.forEach((el) => {
-    el.classList.add("fade-in");
-    observer.observe(el);
-  });
-}
-
 // --- Contact Form ---
 
 if (contactForm) {
@@ -386,7 +363,6 @@ function handleScroll() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initScrollToTopButton();
-  initFadeAnimations();
 });
 
 // ============================================================
