@@ -10,7 +10,7 @@
   top: -100%;
   left: 0;
   padding: 0.75rem 1.5rem;
-  background: var(--primary-color);
+  background: var(--s-primary-ink);
   color: white;
   font-weight: 600;
   text-decoration: none;
@@ -58,7 +58,7 @@ h6 {
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 1rem;
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
 }
 
 h1 {
@@ -158,7 +158,7 @@ p {
 }
 
 .nav-logo h2 {
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
   margin: 0;
   font-size: 1.8rem;
 }
@@ -219,7 +219,7 @@ p {
 
 .nav-dropdown-link:hover {
   background: var(--bg-hover);
-  color: var(--primary-color);
+  color: var(--s-primary-ink);
   padding-left: 2rem;
 }
 
@@ -236,13 +236,13 @@ p {
 }
 
 .nav-link:focus-visible {
-  outline: 2px solid var(--primary-color);
+  outline: 2px solid var(--s-primary-strong);
   outline-offset: 2px;
   border-radius: var(--border-radius);
 }
 
 .nav-link:hover {
-  color: var(--primary-color);
+  color: var(--s-primary-ink);
 }
 
 .nav-link::after {
@@ -261,7 +261,7 @@ p {
 }
 
 .nav-link.active {
-  color: var(--primary-color);
+  color: var(--s-primary-ink);
 }
 
 .nav-link.active::after {
@@ -323,7 +323,7 @@ p {
 }
 
 .hero-title {
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
   margin-bottom: 1.5rem;
 }
 
@@ -367,7 +367,7 @@ section {
 }
 
 .section-header h2 {
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
   margin-bottom: 1rem;
 }
 
@@ -397,7 +397,7 @@ section {
 }
 
 .about-section h3 {
-  color: var(--primary-color-light);
+  color: var(--s-primary-strong);
   margin-bottom: 1rem;
   text-align: center;
   font-size: 1.6rem;
@@ -538,7 +538,7 @@ section {
 }
 
 .form-fallback a {
-  color: var(--primary-color);
+  color: var(--s-primary-ink);
   text-decoration: underline;
 }
 
@@ -598,7 +598,7 @@ section {
 }
 
 .footer-section ul li a:hover {
-  color: var(--primary-color);
+  color: var(--primary-color-light);
 }
 
 /* Footer email and phone links styling */
@@ -624,6 +624,16 @@ section {
 .footer-bottom p {
   color: var(--s-footer-muted);
   margin: 0;
+}
+
+.footer-bottom a {
+  color: var(--s-footer-muted);
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: var(--primary-color-light);
 }
 
 @media (max-width: 768px) {
@@ -662,7 +672,7 @@ section {
 /* Team cards — .s-team / .s-team-photo defined in components.css */
 
 .team-info h3 {
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
   margin-bottom: 0.5rem;
   font-size: 1.5rem;
 }
@@ -683,7 +693,7 @@ section {
 }
 
 .team-contact a {
-  color: var(--primary-color-light);
+  color: var(--s-primary-ink);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
@@ -1028,7 +1038,8 @@ section {
 
 .service-hero h1 {
   font-size: 3rem;
-  color: var(--primary-color-light);
+  /* ink, not strong: the gradient behind it is too dark for 3:1 at narrow widths */
+  color: var(--s-primary-ink);
   margin-bottom: 1.5rem;
 }
 
@@ -1052,7 +1063,7 @@ section {
 }
 
 .service-section h2 {
-  color: var(--primary-color);
+  color: var(--s-primary-strong);
   margin-bottom: 1.5rem;
   font-size: 2rem;
 }
@@ -1102,7 +1113,7 @@ section {
   height: 50px;
   border: none;
   border-radius: 50%;
-  background: var(--s-gradient-brand);
+  background: linear-gradient(135deg, var(--s-primary-ink) 0%, var(--s-secondary) 100%);
   color: white;
   font-size: 1.5rem;
   cursor: pointer;
@@ -1128,7 +1139,7 @@ section {
 }
 
 .scroll-to-top:focus-visible {
-  outline: 2px solid var(--primary-color);
+  outline: 2px solid var(--s-primary-strong);
   outline-offset: 2px;
 }
 

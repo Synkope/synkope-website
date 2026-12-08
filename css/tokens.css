@@ -11,6 +11,14 @@
   --s-primary-lighter: #ffb366;
   --s-primary-dark: #d67316;
 
+  /* Accessible orange for text. The brand oranges above are for fills,
+     borders and decoration only: on white they reach 1.8–3.3:1, below WCAG AA.
+     strong: large text (≥24px, or ≥18.66px bold) and focus rings. 4.1:1 on white, 3.7:1 on cream-2.
+     ink: normal-size text, and fills behind white text. 5.3:1 on white, 4.8:1 on cream-2. */
+  --s-primary-strong: #c2650f;
+  --s-primary-ink: #a85400;
+  --s-primary-ink-hover: #8f4700;
+
   --s-secondary: #1d5f81;
   --s-text: #1d5f81;
   --s-bg: #ffffff;
@@ -38,6 +46,11 @@
   --s-gradient-about: linear-gradient(135deg, #fbf9f8 0%, #ffffff 50%, #fcf7f2 100%);
   --s-gradient-brand: linear-gradient(135deg, var(--s-primary) 0%, var(--s-secondary) 100%);
   --s-gradient-orange: linear-gradient(135deg, var(--s-primary) 0%, var(--s-primary-dark) 100%);
+  --s-gradient-orange-ink: linear-gradient(
+    135deg,
+    var(--s-primary-ink) 0%,
+    var(--s-primary-ink-hover) 100%
+  );
   --s-gradient-card-surface: linear-gradient(145deg, #ffffff 0%, #fefcfb 100%);
   --s-gradient-card-team: linear-gradient(145deg, #ffffff 0%, #fefcf8 100%);
   --s-gradient-card-form: linear-gradient(145deg, #faf9f8 0%, #ffffff 100%);
@@ -83,7 +96,7 @@
   --s-shadow-soft: 0 8px 25px rgba(29, 95, 129, 0.08), 0 3px 10px rgba(255, 165, 80, 0.08);
   --s-shadow-hover: 0 12px 35px rgba(29, 95, 129, 0.15), 0 4px 15px rgba(255, 165, 80, 0.1);
   --s-shadow-nav: 0 2px 20px rgba(0, 0, 0, 0.1);
-  --s-shadow-btn: 0 10px 30px rgba(235, 136, 34, 0.3);
+  --s-shadow-btn: 0 10px 30px rgba(168, 84, 0, 0.3);
 
   /* ---------- Layout ---------- */
   --s-container: 1200px;
