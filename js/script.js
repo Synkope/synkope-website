@@ -26,6 +26,13 @@ const contactForm = document.getElementById("kontaktskjema");
 
 let scrollToTopBtn;
 
+// Respect the OS "reduce motion" setting (checked live, so changing it applies without reload)
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function scrollBehavior() {
+  return reducedMotion.matches ? "auto" : "smooth";
+}
+
 // ============================================================
 // Utility Functions
 // ============================================================
@@ -214,7 +221,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: scrollBehavior(),
       });
     }
 
@@ -225,7 +232,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 // --- Scroll To Top ---
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 
 function initScrollToTopButton() {
@@ -369,7 +376,7 @@ function updateScrollToTopButton() {
 function updateParallax() {
   const heroImage = document.querySelector(".hero-placeholder");
   if (heroImage) {
-    heroImage.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    heroImage.style.transform = reducedMotion.matches ? "" : `translateY(${window.scrollY * 0.3}px)`;
   }
 }
 
