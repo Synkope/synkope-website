@@ -19,9 +19,10 @@ synkope-website/
 ├── personvern.html         # Privacy policy
 ├── tjenester/              # One page per service
 ├── css/
+│   ├── fonts/              # Inter and Open Sans (woff2, latin subset, OFL)
 │   ├── tokens.css          # Design tokens (colors, type, spacing, ...)
 │   ├── components.css      # Shared .s-* components built from tokens
-│   └── style.css           # Page-level styles
+│   └── style.css           # @font-face rules, then page-level styles
 ├── js/
 │   ├── script.js           # Navigation, smooth scroll, contact form
 │   ├── content-loader.js   # Applies content/no.json to index.html
@@ -33,7 +34,8 @@ synkope-website/
 └── scripts/                # Image optimisation
 ```
 
-Stylesheets must load in this order: `tokens.css`, `components.css`, `style.css`. See
+Stylesheets must load in this order: `tokens.css`, `components.css`, `style.css`. Fonts are
+self-hosted (`css/fonts/`, declared at the top of `style.css`); the site makes no requests to Google. See
 [`design-system/DESIGN-SYSTEM.md`](design-system/DESIGN-SYSTEM.md) for tokens, components and conventions.
 
 ## Local development
